@@ -1,12 +1,11 @@
 namespace CheckIn.Domain;
 
-public enum OrderStatus { New, Assigned, Accepted, CheckedIn, Completed, Cancelled }
-
 public sealed class DomainException(string message) : Exception(message);
 
 public sealed record OrderDetails(
     string CustomerName, string CustomerPhone, DateTimeOffset PickupAt,
-    string PickupPlace, string DropoffPlace, string FlightNo, string VehicleType, string Note);
+    string PickupPlace, string DropoffPlace, string FlightNo, string VehicleType,
+    string Type, string Note);
 
 public sealed record GeoPoint(double Latitude, double Longitude);
 
@@ -135,6 +134,7 @@ public sealed class Order
         if (string.IsNullOrWhiteSpace(d.PickupPlace)) throw new DomainException("Thiếu điểm đón.");
         if (string.IsNullOrWhiteSpace(d.DropoffPlace)) throw new DomainException("Thiếu điểm trả.");
         if (d.PickupAt == default) throw new DomainException("Thiếu giờ đón.");
+        if (string.IsNullOrWhiteSpace(d.Type)) throw new DomainException("Thiếu loại đơn.");
     }
 
     private void Log(Actor by, string action, DateTimeOffset now, string? note = null, GeoPoint? location = null) =>

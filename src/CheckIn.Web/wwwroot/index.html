@@ -19,11 +19,17 @@
   </form>
 </main>
 <script type="module">
-import { $, api, run } from '/common.js';
-const go = role => location.href = role === 'Admin' ? '/admin.html' : '/driver.html';
-api('/me').then(m => go(m.role)).catch(() => {});
+import { $, api, run, toast, PERM } from '/common.js';
+// Vào trang theo quyền: có quyền quản lý thì vào trang quản lý, không thì vào trang tài xế
+const go = m => {
+  const p = m.permissions ?? [];
+  if (p.includes(PERM.pageAdmin)) location.href = '/admin.html';
+  else if (p.includes(PERM.pageDriver)) location.href = '/driver.html';
+  else toast('Tài khoản chưa được gán quyền nào.');
+};
+api('/me').then(go).catch(() => {});
 $('#f').onsubmit = e => { e.preventDefault(); run(async () => {
-  go((await api('/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) })).role);
+  go(await api('/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) }));
 }); };
 </script>
 </body></html>

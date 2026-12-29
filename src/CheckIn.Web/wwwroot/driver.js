@@ -1,4 +1,4 @@
-import { $, api, run, esc, hhmm, day, STATUS, photos, requireRole, toast } from '/common.js';
+import { $, api, run, esc, hhmm, day, STATUS, TYPES, photos, requirePermission, PERM, toast } from '/common.js';
 
 let items = [], showDone = false, busy = false;
 
@@ -24,7 +24,7 @@ function card({ order: o, checkInOpensAt }) {
   }[o.status] ?? '';
   return `<article class="card" data-id="${o.id}">
     <div class="row between"><span><span class="time">${hhmm(d.pickupAt)}</span> ${day(d.pickupAt)}</span><span class="badge ${o.status}">${STATUS[o.status]}</span></div>
-    <b>${esc(d.customerName)}</b> <span class="muted">${esc(o.code)} · ${esc(d.vehicleType)} ${d.flightNo ? '· ✈ ' + esc(d.flightNo) : ''}</span>
+    <b>${esc(d.customerName)}</b> <span class="muted">${esc(o.code)} · ${esc(d.vehicleType)}${d.type ? ' · ' + esc(TYPES[d.type] || d.type) : ''} ${d.flightNo ? '· ✈ ' + esc(d.flightNo) : ''}</span>
     <div class="route"><div>${esc(d.pickupPlace)}</div><div>${esc(d.dropoffPlace)}</div></div>
     ${d.customerPhone ? `<div>Liên hệ: <a href="tel:${esc(d.customerPhone)}">${esc(d.customerPhone)}</a></div>` : ''}
     ${d.note ? `<div class="muted">Ghi chú: ${esc(d.note)}</div>` : ''}
@@ -79,6 +79,6 @@ $('#list').onclick = e => run(async () => {
 $('#tabTodo').onclick = () => { showDone = false; render(); };
 $('#tabDone').onclick = () => { showDone = true; render(); };
 
-await requireRole('Driver');
+await requirePermission(PERM.pageDriver);
 await run(load);
 setInterval(() => { if (!busy) run(load); }, 20000);

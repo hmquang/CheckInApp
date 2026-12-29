@@ -18,7 +18,10 @@ public static class DependencyInjection
             var cs = config.GetConnectionString("Default")
                 ?? throw new InvalidOperationException("Thiếu ConnectionStrings:Default");
             var store = new SqlServer.SqlStore(() => new Microsoft.Data.SqlClient.SqlConnection(cs));
-            services.AddSingleton<IOrderRepository>(store).AddSingleton<IUserRepository>(store);
+            services.AddSingleton<IOrderRepository>(store).AddSingleton<IUserRepository>(store)
+                .AddSingleton<ICompanyRepository>(store).AddSingleton<IRoleRepository>(store)
+                .AddSingleton<IPermissionRepository>(store).AddSingleton<IOrderStatusRepository>(store)
+                .AddSingleton<IOrderTypeRepository>(store);
 #else
             throw new InvalidOperationException("Hãy đặt UseSqlServer=true trong CheckIn.Infrastructure.csproj rồi build lại.");
 #endif
@@ -26,7 +29,10 @@ public static class DependencyInjection
         else
         {
             var store = new JsonStore(Path.Combine(dataDir, "data.json"));
-            services.AddSingleton<IOrderRepository>(store).AddSingleton<IUserRepository>(store);
+            services.AddSingleton<IOrderRepository>(store).AddSingleton<IUserRepository>(store)
+                .AddSingleton<ICompanyRepository>(store).AddSingleton<IRoleRepository>(store)
+                .AddSingleton<IPermissionRepository>(store).AddSingleton<IOrderStatusRepository>(store)
+                .AddSingleton<IOrderTypeRepository>(store);
         }
 
         services.AddSingleton<IPhotoStorage>(new LocalPhotoStorage(Path.Combine(dataDir, "photos")));

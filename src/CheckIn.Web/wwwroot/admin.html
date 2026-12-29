@@ -18,7 +18,7 @@
       <input type="date" id="date" class="inline">
       <button id="next" aria-label="Ngày sau">›</button>
     </div>
-    <div class="row"><button id="drivers">Tài xế</button><button id="add" class="primary">+ Thêm đơn</button></div>
+    <div class="row"><button id="drivers">Tài xế</button><button id="companies">Công ty</button><button id="roles">Vai trò</button><button id="orderStatus">Trạng thái</button><button id="orderType">Loại đơn</button><button id="add" class="primary">+ Thêm đơn</button></div>
   </div>
   <div class="row stats" id="stats" style="margin-bottom:12px"></div>
   <div id="list"></div>
@@ -34,6 +34,7 @@
     <label>Điểm đón *<input name="pickupPlace" required value="Sân bay Cam Ranh"></label>
     <label>Điểm trả *<input name="dropoffPlace" required></label>
     <label>Loại xe<select name="vehicleType"><option>4 chỗ</option><option>7 chỗ</option><option>16 chỗ</option></select></label>
+    <label>Loại đơn *<select name="type" required></select></label>
   </div>
   <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
   <div class="row between"><button type="button" data-close>Đóng</button><button class="primary">Lưu đơn</button></div>
@@ -45,9 +46,60 @@
   <form id="driverForm" class="grid">
     <label>Họ tên<input name="name" required></label>
     <label>Số điện thoại<input name="phone" required></label>
+    <label>Vai trò *<select name="roleId" required></select></label>
+    <label>Công ty *<select name="companyId" required></select></label>
     <label>Mật khẩu (≥ 6 ký tự)<input name="password" minlength="6" required></label>
     <label>&nbsp;<button class="primary" style="width:100%">Thêm tài xế</button></label>
   </form>
+  <button data-close>Đóng</button>
+</dialog>
+
+<dialog id="companyDlg">
+  <h3>Công ty</h3>
+  <div id="companyList"></div>
+  <form id="companyForm" class="grid">
+    <label>Mã công ty *<input name="code" required></label>
+    <label>Tên công ty *<input name="name" required></label>
+    <label>Mã số thuế<input name="mst"></label>
+    <label>Địa chỉ<input name="address"></label>
+    <label>&nbsp;<button class="primary" style="width:100%">Lưu công ty</button></label>
+  </form>
+  <button data-close>Đóng</button>
+</dialog>
+
+<dialog id="statusDlg">
+  <h3>Trạng thái đơn</h3>
+  <p class="muted">Đổi tên hiển thị và mô tả của trạng thái. Mã trạng thái và quy trình chuyển trạng thái không đổi.</p>
+  <div id="statusList"></div>
+  <button data-close>Đóng</button>
+</dialog>
+
+<dialog id="typeDlg">
+  <h3>Loại đơn</h3>
+  <div id="typeList"></div>
+  <form id="typeForm" class="grid">
+    <label>Mã loại đơn *<input name="code" required></label>
+    <label>Tên loại đơn *<input name="name" required></label>
+    <label>Mô tả<input name="description"></label>
+    <label>&nbsp;<button class="primary" style="width:100%">Thêm loại đơn</button></label>
+  </form>
+  <button data-close>Đóng</button>
+</dialog>
+
+<dialog id="roleDlg">
+  <h3>Vai trò &amp; quyền</h3>
+  <div id="roleList"></div>
+  <form id="roleForm" class="grid">
+    <label>Mã vai trò *<input name="code" required></label>
+    <label>Tên vai trò *<input name="name" required></label>
+    <label>Mô tả<input name="description"></label>
+    <label>&nbsp;<button class="primary" style="width:100%">Thêm vai trò</button></label>
+  </form>
+  <div id="permBox" hidden>
+    <h4 id="permTitle"></h4>
+    <div id="permList"></div>
+    <div class="row" style="margin-top:10px"><button id="permSave" class="primary">Lưu quyền</button></div>
+  </div>
   <button data-close>Đóng</button>
 </dialog>
 <script type="module" src="/admin.js"></script>

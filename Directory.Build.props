@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      Repo dùng object format sha256 (xem .git/config). MSBuild gọi git để lấy thông tin
+      commit nên sẽ lỗi "Unsupported repository extension 'objectformat'" nếu máy còn cài
+      Git for Windows < 2.29. Tắt truy vấn source control để build không cần nâng cấp git.
+      Nâng cấp git rồi xoá file này được.
+    -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+</Project>
