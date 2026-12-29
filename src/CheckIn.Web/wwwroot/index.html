@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6e6e">
+<title>Đăng nhập</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+</head>
+<body>
+<main class="narrow" style="padding-top:12vh">
+  <form class="card" id="f">
+    <h2>Check in tài xế</h2>
+    <label>Số điện thoại<input name="phone" autocomplete="username" required></label>
+    <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary big">Đăng nhập</button>
+  </form>
+</main>
+<script type="module">
+import { $, api, run } from '/common.js';
+const go = role => location.href = role === 'Admin' ? '/admin.html' : '/driver.html';
+api('/me').then(m => go(m.role)).catch(() => {});
+$('#f').onsubmit = e => { e.preventDefault(); run(async () => {
+  go((await api('/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) })).role);
+}); };
+</script>
+</body></html>

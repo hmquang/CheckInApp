@@ -1,0 +1,3 @@
+{ "name": "Check in tài xế", "short_name": "Check in", "start_url": "/", "display": "standalone",
+  "background_color": "#f3f5f8", "theme_color": "#0b6e6e",
+  "icons": [ { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" } ] }
