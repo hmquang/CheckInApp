@@ -1,3 +1,86 @@
-bin/
-obj/
+# ===== Visual Studio / Rider / VS Code =====
+.vs/
+[Bb]in/
+[Oo]bj/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.dotsettings
+*.DotSettings.user
+
+# ===== Build / publish / test =====
+publish/
+PublishScripts/
+*.publishsettings
+*.pubxml
+*.pubxml.user
+TestResults/
+[Bb]in/Debug/
+[Bb]in/Release/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+*.received.*
+
+# ===== NuGet =====
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+.nuget/
+artifacts/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+
+# ===== Dữ liệu runtime của app (được tạo lúc chạy) =====
+# data.json + photos/ trong src/CheckIn.Web/App_Data
 App_Data/
+src/CheckIn.Web/App_Data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# ===== Cấu hình nhạy cảm / secret =====
+# appsettings.json (không chứa secret) vẫn được commit; biến thể local thì không
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.Development.json
+*.env
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# ===== Log / crash dump =====
+*.log
+logs/
+Logs/
+
+# ===== Hệ điều hành =====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*~
+.directory
+
+# ===== Claude Code (cấu hình riêng của máy) =====
+.claude/settings.local.json
